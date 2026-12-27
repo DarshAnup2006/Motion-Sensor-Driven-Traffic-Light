@@ -4,7 +4,6 @@
 
 #include <Wire.h>
 #include <LiquidCrystal_PCF8574.h>
-#include <Arduino_RouterBridge.h>
 
 const int RED_PIN    = 2;
 const int YELLOW_PIN = 3;
@@ -19,14 +18,6 @@ LiquidCrystal_PCF8574 lcd(0x27);
 bool isRed = false;
 unsigned long lastMotionTime = 0;
 int lastShownSeconds = -1;
-
-volatile bool shutdownRequested = false;  // Set by Python when the app is stopping
-
-// Called by Python through the Bridge. Only sets a flag, and loop() does the
-// actual clearing, so the LCD is never used from two places at once.
-void requestShutdown() {
-  shutdownRequested = true;
-}
 
 void printCentered(const char* text, int row) {
   lcd.setCursor(0, row);
@@ -64,22 +55,10 @@ void setup() {
   lcd.begin(16, 2);
   lcd.setBacklight(255);
 
-  Bridge.begin();
-  Bridge.provide("shutdown_display", requestShutdown);
-
   setLight(GREEN_PIN, "GO");
 }
 
 void loop() {
-  if (shutdownRequested) {
-    digitalWrite(RED_PIN,    LOW);
-    digitalWrite(YELLOW_PIN, LOW);
-    digitalWrite(GREEN_PIN,  LOW);
-    lcd.clear();
-    lcd.setBacklight(0);
-    while (true) { delay(100); }  // Do nothing until the app stops
-  }
-
   bool motionDetected = (digitalRead(MOTION_PIN) == HIGH);
 
   if (motionDetected) {
