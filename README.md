@@ -2,12 +2,9 @@
 
 ## Demo
 
-<!-- Add your demo below. Replace the placeholder line with one of these:
-     Image or GIF:  ![Traffic light demo](path/to/demo.gif)
-     Video link:    [Watch the demo](https://link-to-video)
--->
+[![Watch the demo](https://img.youtube.com/vi/FBmuXdkln4U/hqdefault.jpg)](https://youtu.be/FBmuXdkln4U)
 
-_Demo coming soon._
+*Click the image to watch the demo on YouTube.*
 
 ## What It Does
 
